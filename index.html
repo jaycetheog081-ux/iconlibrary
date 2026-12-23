@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plug Icon Library</title>
+<style>
+:root{--bg:#080b11;--card:#11161f;--card2:#171e2a;--line:#243041;--text:#eef3fb;--muted:#94a3b8;--accent:#3b82f6;--cyan:#22d3ee;--green:#34d399}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 15% -10%,rgba(59,130,246,.20),transparent 60%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;align-items:center;gap:14px;margin:8px 0 26px}
+.logo{width:56px;height:56px;border-radius:15px;background:linear-gradient(135deg,#0a101a,#17233a);border:1px solid var(--line);display:grid;place-items:center;font-size:28px;box-shadow:0 0 32px rgba(59,130,246,.25)}
+h1{font-size:30px;margin:0;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:14px;margin-top:2px}
+.badge{margin-left:auto;font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--cyan);border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.08);padding:6px 10px;border-radius:999px}
+.hero{background:linear-gradient(135deg,rgba(59,130,246,.14),rgba(17,22,31,.85));border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:22px}
+.hero p{margin:0;color:#cbd5e1;font-size:14px}
+.hero code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#bfdbfe}
+.toolbar{display:flex;gap:10px;align-items:center;margin:0 0 16px;flex-wrap:wrap}
+input{flex:1;min-width:180px;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:11px;padding:11px 13px;font-size:14px;outline:none}
+input:focus{border-color:var(--accent)}
+button,.btn{cursor:pointer;border:0;border-radius:10px;padding:10px 13px;font-weight:650;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.btn-primary{background:var(--accent);color:white}
+.btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.card-top{display:flex;gap:12px;align-items:center}
+.preview{width:68px;height:68px;border-radius:17px;object-fit:cover;border:1px solid var(--line);background:var(--card2)}
+.card h2{font-size:17px;margin:0}
+.meta{color:var(--muted);font-size:12px}
+.desc{color:#cbd5e1;font-size:13px;min-height:38px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font:600 10px ui-monospace,SFMono-Regular,Menlo,monospace;color:#93c5fd;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.25);padding:4px 7px;border-radius:7px}
+.actions{display:flex;gap:8px;margin-top:auto}
+.actions .btn{flex:1;justify-content:center}
+.empty,.error{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted)}
+.error{color:#fca5a5}
+footer{margin-top:28px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:18px}
+footer a{color:#93c5fd}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.small{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">⚡</div>
+    <div>
+      <h1>Plug Icon Library</h1>
+      <div class="sub">Community <code>.aicon</code> themes for Plug on iOS 27</div>
+    </div>
+    <div class="badge">LIVE MANIFEST</div>
+  </header>
+
+  <div class="hero">
+    <p>Every theme below is a downloadable <code>.aicon</code> archive (a ZIP of <code>&lt;bundleID&gt;.png</code> icons). In Plug open <strong>Icon Themer → Import .aicon / icon theme → Community</strong> and tap <strong>Get</strong>. New themes added to <code>themes.json</code> appear in the app automatically — no app update needed.</p>
+  </div>
+
+  <div class="toolbar">
+    <input id="q" placeholder="Search themes, authors…" autocomplete="off">
+    <a class="btn btn-ghost" href="themes.json" target="_blank">themes.json</a>
+    <button class="btn btn-primary" id="reload">Refresh</button>
+  </div>
+
+  <div id="status" class="small" style="margin-bottom:12px"></div>
+  <div id="grid" class="grid"></div>
+
+  <footer>
+    <p><strong>Submit a theme:</strong> upload your <code>.aicon</code> (ZIP with <code>com.example.app.png</code> files at the root) and a preview PNG to <code>themes/</code>, then add an entry to <code>themes.json</code>. Pull requests and direct uploads to the <a href="https://github.com/jaycetheog081-ux/iconlibrary" target="_blank" rel="noopener">GitHub repository</a> are validated automatically.</p>
+    <p>Used by <a href="https://github.com/cobradagoat/plug" target="_blank" rel="noopener">Plug</a>. Icon artwork belongs to its respective uploaders/app owners.</p>
+  </footer>
+</div>
+<script>
+const grid = document.getElementById('grid');
+const statusEl = document.getElementById('status');
+const qInput = document.getElementById('q');
+let themes = [];
+let updated = '';
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function render(){
+  const q = qInput.value.trim().toLowerCase();
+  const list = themes.filter(t => !q || [t.name,t.author,t.description].some(v => String(v??'').toLowerCase().includes(q)));
+  statusEl.textContent = `${list.length} theme${list.length===1?'':'s'}${updated ? ' · manifest updated ' + updated : ''}`;
+  if(!list.length){ grid.innerHTML = `<div class="empty">No themes match “${esc(q)}”.</div>`; return; }
+  grid.innerHTML = list.map(t => `
+    <article class="card">
+      <div class="card-top">
+        <img class="preview" loading="lazy" src="${esc(t.preview || '')}" onerror="this.style.visibility='hidden'" alt="">
+        <div>
+          <h2>${esc(t.name)}</h2>
+          <div class="meta">by ${esc(t.author || 'community')}</div>
+          <div class="meta">${t.iconCount ? esc(t.iconCount) + ' icons · ' : ''}<code>.aicon</code></div>
+        </div>
+      </div>
+      <div class="desc">${esc(t.description || '')}</div>
+      <div class="tags">
+        <span class="tag">${t.iconCount || 0} ICONS</span>
+        ${t.updatedAt ? `<span class="tag">${esc(t.updatedAt)}</span>` : ''}
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="${esc(t.file)}" download>Download .aicon</a>
+        <button class="btn btn-ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText(new URL('${esc(t.file)}', location.href).href).then(()=>this.textContent='Copied')">Copy Link</button>
+      </div>
+    </article>`).join('');
+}
+
+async function load(){
+  grid.innerHTML = '<div class="empty">Loading themes…</div>';
+  statusEl.textContent = '';
+  try{
+    const res = await fetch('themes.json?t=' + Date.now(), {cache:'no-store'});
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    themes = Array.isArray(data.themes) ? data.themes : [];
+    updated = data.updated || '';
+    render();
+  }catch(e){
+    grid.innerHTML = `<div class="error">Could not load themes.json: ${esc(e.message)}</div>`;
+  }
+}
+qInput.addEventListener('input', render);
+document.getElementById('reload').addEventListener('click', load);
+load();
+</script>
+</body>
+</html>

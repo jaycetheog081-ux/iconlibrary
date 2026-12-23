@@ -1,0 +1,36 @@
+name: validate icon library
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate themes.json and .aicon archives
+        run: |
+          python3 - <<'PY'
+          import json, zipfile, pathlib, re, sys
+          root = pathlib.Path('.')
+          data = json.loads((root / 'themes.json').read_text())
+          assert isinstance(data.get('themes'), list), 'themes must be a list'
+          ids = set()
+          for t in data['themes']:
+              for k in ('id','name','file','preview'):
+                  assert t.get(k), f'missing {k}'
+              assert t['id'] not in ids, f'duplicate id {t["id"]}'
+              ids.add(t['id'])
+              zpath = root / t['file']
+              assert zpath.is_file(), f'missing {zpath}'
+              assert (root / t['preview']).is_file(), f'missing preview {t["preview"]}'
+              with zipfile.ZipFile(zpath) as z:
+                  pngs = [n for n in z.namelist() if n.lower().endswith('.png') and not n.startswith('__MACOSX/')]
+                  assert pngs, f'{zpath} has no PNG entries'
+                  for n in pngs:
+                      bid = pathlib.Path(n).stem
+                      assert re.fullmatch(r'[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+', bid), f'invalid bundle id {n}'
+          print(f'validated {len(data["themes"])} themes')
+          PY

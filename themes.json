@@ -1,0 +1,66 @@
+{
+  "updated": "2026-12-23T07:45:00Z",
+  "base": "https://jaycetheog081-ux.github.io/iconlibrary/",
+  "themes": [
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "author": "Plug",
+      "description": "Cool cyan-to-indigo gradients with bold two-letter glyphs.",
+      "file": "themes/aurora.aicon",
+      "preview": "themes/aurora-preview.png",
+      "iconCount": 8,
+      "updatedAt": "2026-12-23",
+      "titles": {
+        "com.apple.Maps": "Maps",
+        "com.apple.Music": "Music",
+        "com.apple.mobileslideshow": "Photos",
+        "com.apple.MobileSMS": "Messages",
+        "com.apple.calculator": "Calculator",
+        "com.apple.mobilenotes": "Notes",
+        "com.apple.mobiletimer": "Clock",
+        "com.apple.camera": "Camera"
+      }
+    },
+    {
+      "id": "mono",
+      "name": "Mono",
+      "author": "Plug",
+      "description": "Clean grayscale icon set for a minimal monochrome Home Screen.",
+      "file": "themes/mono.aicon",
+      "preview": "themes/mono-preview.png",
+      "iconCount": 8,
+      "updatedAt": "2026-12-23",
+      "titles": {
+        "com.apple.Maps": "Maps",
+        "com.apple.Music": "Music",
+        "com.apple.mobileslideshow": "Photos",
+        "com.apple.MobileSMS": "Messages",
+        "com.apple.calculator": "Calculator",
+        "com.apple.mobilenotes": "Notes",
+        "com.apple.mobiletimer": "Clock",
+        "com.apple.camera": "Camera"
+      }
+    },
+    {
+      "id": "ember",
+      "name": "Ember",
+      "author": "Plug",
+      "description": "Warm orange and crimson gradients with bright amber highlights.",
+      "file": "themes/ember.aicon",
+      "preview": "themes/ember-preview.png",
+      "iconCount": 8,
+      "updatedAt": "2026-12-23",
+      "titles": {
+        "com.apple.Maps": "Maps",
+        "com.apple.Music": "Music",
+        "com.apple.mobileslideshow": "Photos",
+        "com.apple.MobileSMS": "Messages",
+        "com.apple.calculator": "Calculator",
+        "com.apple.mobilenotes": "Notes",
+        "com.apple.mobiletimer": "Clock",
+        "com.apple.camera": "Camera"
+      }
+    }
+  ]
+}
