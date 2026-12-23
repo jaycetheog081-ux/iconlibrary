@@ -1,0 +1,11 @@
+[
+  {
+    "id": "frutiger-aero",
+    "name": "Frutiger Aero Pack",
+    "author": "Plug",
+    "description": "Skeuomorphic aqua glass icon pack with a matching Welcome widget profile.",
+    "file": "packs/frutiger-aero.plugtheme",
+    "preview": "themes/frutiger-aero-preview.png",
+    "updatedAt": "2026-12-24"
+  }
+]
