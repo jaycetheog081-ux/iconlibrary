@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T07:45:00Z",
+  "updated": "2026-12-23T08:55:00Z",
   "base": "https://jaycetheog081-ux.github.io/iconlibrary/",
   "themes": [
     {
@@ -68,13 +68,13 @@
       "author": "JG15",
       "description": "Testing theme.",
       "file": "themes/test.aicon",
-      "preview": "themes/test.png.webp",
+      "preview": "themes/test-preview.png",
       "iconCount": 2,
       "updatedAt": "2026-12-23",
       "titles": {
         "com.apple.news": "News",
-        "com.apple.Music": "Music",
+        "com.apple.Music": "Music"
       }
     }
-  ]   
+  ]
 }

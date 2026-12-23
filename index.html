@@ -114,8 +114,15 @@ async function load(){
   try{
     const res = await fetch('themes.json?t=' + Date.now(), {cache:'no-store'});
     if(!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    themes = Array.isArray(data.themes) ? data.themes : [];
+    const text = await res.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch (strictError) {
+      // Tolerate trailing commas from mobile GitHub web edits.
+      data = JSON.parse(text.replace(/,\s*([}\]])/g, '$1'));
+    }
+    themes = Array.isArray(data.themes) ? data.themes.filter(t => t && t.id && t.name && t.file) : [];
     updated = data.updated || '';
     render();
   }catch(e){
