@@ -61,6 +61,20 @@
         "com.apple.mobiletimer": "Clock",
         "com.apple.camera": "Camera"
       }
+    },
+    {
+      "id": "test",
+      "name": "Test",
+      "author": "JG15",
+      "description": "Testing theme.",
+      "file": "themes/test.aicon",
+      "preview": "themes/test.png",
+      "iconCount": 2,
+      "updatedAt": "2026-12-23",
+      "titles": {
+        "com.apple.news": "News",
+        "com.apple.Music": "Music",
+      }
     }
-  ]
+  ]   
 }
