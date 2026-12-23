@@ -51,3 +51,19 @@ bundle-ID-named PNGs.
 - **Aurora** — cyan/indigo gradients
 - **Mono** — monochrome minimal icons
 - **Ember** — warm orange/crimson gradients
+
+## Bundled iOS era packs
+
+The library includes Apple system icon packs for **iOS 5 through iOS 27**
+(`ios-5` ... `ios-18`, `ios-26`, `ios-27`), collected from
+[Apple icons on iOS Icon Gallery](https://www.iosicongallery.com/developers/apple/).
+Each pack takes the newest icon per app as of that year and maps App Store IDs to
+on-device bundle IDs using the public iTunes lookup API.
+
+Rebuild them with:
+
+```bash
+python3 scripts/build_apple_packs.py --repo-root .
+```
+
+Requires `ffmpeg` (for 256×256 downsizing and 2×2 preview montages).
