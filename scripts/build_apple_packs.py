@@ -60,6 +60,7 @@ BUNDLE_ALIASES = {
 MANUAL_BUNDLES = {
     "iphoto-2012-07-14": "com.apple.iphoto",
     "iphoto-2-2013-10-28": "com.apple.iphoto",
+    "music-memos-2016-01-22": "com.apple.musicmemos",
 }
 
 TITLE_OVERRIDES = {
@@ -87,6 +88,7 @@ TITLE_OVERRIDES = {
     "com.apple.mobilegarageband": "GarageBand",
     "com.apple.iMovie": "iMovie",
     "com.apple.iCloudDriveApp": "iCloud Drive",
+    "com.apple.musicmemos": "Music Memos",
     "com.apple.MobileStore": "iTunes Store",
     "com.apple.MobileSMS": "Messages",
     "com.apple.mobileslideshow": "Photos",
@@ -244,19 +246,21 @@ def display_title(p: dict) -> str:
 
 
 def select_for_year(pages: list[dict], year: int) -> list[dict]:
+    """Return only icons posted for that exact year/iOS release.
+
+    Packs are intentionally not cumulative: iOS 18 (2024) contains the icons
+    from 2024, iOS 17 (2023) the icons from 2023, and so on.
+    """
     latest: dict[str, dict] = {}
     for p in pages:
         bid = p.get("bundleId")
         if not bid or not p.get("date"):
             continue
-        if int(p["date"][:4]) > year:
+        if int(p["date"][:4]) != year:
             continue
         cur = latest.get(bid)
         if cur is None or p["date"] >= cur["date"]:
             latest[bid] = p
-    for old, new, from_year in OBSOLETE:
-        if year >= from_year and new in latest and old in latest:
-            latest.pop(old, None)
     return sorted(latest.values(), key=lambda p: display_title(p).lower())
 
 
@@ -321,12 +325,12 @@ def build_pack(root: pathlib.Path, cache: pathlib.Path, theme_id: str, era: str,
     for p in icons:
         titles[p["bundleId"]] = display_title(p)
 
-    if year >= 2026:
-        blurb = f"Apple system app icons updated through {year}, including the latest iOS {era.split()[-1]} refinements."
-    elif year == 2025:
-        blurb = "Apple's redesigned iOS 26 system app icons released in 2025."
+    if year == 2025:
+        blurb = "Apple system app icons released in 2025 for the iOS 26 Liquid Glass redesign."
+    elif year == 2026:
+        blurb = "Apple system app icons updated in 2026 for iOS 27."
     else:
-        blurb = f"Apple system app icons as they looked in the {era} era ({year}), newest icon per app at that time."
+        blurb = f"Apple system app icons released in {year} for the {era} era."
     return {
         "id": theme_id,
         "name": f"{era} Icons",
