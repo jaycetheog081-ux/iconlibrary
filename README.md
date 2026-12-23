@@ -67,3 +67,30 @@ python3 scripts/build_apple_packs.py --repo-root .
 ```
 
 Requires `ffmpeg` (for 256×256 downsizing and 2×2 preview montages).
+
+## Expanded iOS packs + extra themes
+
+Each iOS pack (iOS 5 through iOS 27) now contains a much larger, year-exact
+stock icon set collected from public archives:
+
+- **iOS 27** — official current App Store artwork for Apple apps
+- **iOS 18** — IPSW-extracted iOS 18 icon masters (`HaloRage/ios18-square-app-icons`)
+- **iOS 17/16/15/14** — `iosiconrepo/icons16`, `Lost-Entrepreneur439/ios-15-icons` and iOS 13-era art for extra apps
+- **iOS 13/12** — `aroundsketch/Apple-App-Icons` iOS 13 artwork renders
+- **iOS 11** — `nateansel/iOS-11-icons` plus iOS 10 SVG gaps
+- **iOS 10** — `troy351/iOS10-SVG-ICONS`
+- **iOS 9–7** — `smartiphone7/ios-7-theme`
+- **iOS 6–5** — `MariahWest/ClassicLook`
+
+Rebuild them with `python3 scripts/expand_ios_packs.py --repo-root .`.
+
+Five additional original themes are included:
+
+- **Frutiger Aero** — skeuomorphic aqua glass with detailed 3D objects
+- **Neon Grid** — synthwave neon outlines and cyan/magenta grid
+- **Sakura** — blush gradients and cherry blossom petals
+- **Clay Pop** — pastel claymorphism
+- **Pixel Arcade** — 8-bit pixel-art badges
+- **Blueprint** — engineering blue with schematic line icons
+
+Rebuild the new themes with `python3 scripts/build_new_themes.py --repo-root .`.
