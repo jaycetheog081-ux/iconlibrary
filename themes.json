@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-23T18:36:12Z",
+  "updated": "2026-12-23T18:48:51Z",
   "base": "https://jaycetheog081-ux.github.io/iconlibrary/",
   "themes": [
     {
       "id": "frutiger-aero",
       "name": "Frutiger Aero",
       "author": "Plug",
-      "description": "Glossy aqua glass, glossy bubbles, gentle waves and fresh green highlights — an original Frutiger Aero set.",
+      "description": "Skeuomorphic Frutiger Aero: beveled aqua glass, metallic rims, wet highlights, soft drop shadows and detailed 3D objects.",
       "file": "themes/frutiger-aero.aicon",
       "preview": "themes/frutiger-aero-preview.png",
       "iconCount": 16,
