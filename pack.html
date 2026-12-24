@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plug Theme Pack</title>
+<style>
+body{margin:0;background:#080b11;color:#eef3fb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:780px;margin:0 auto;padding:28px 18px}
+.card{background:#11161f;border:1px solid #243041;border-radius:18px;padding:20px}
+img{width:160px;height:160px;border-radius:28px;object-fit:cover;border:1px solid #243041}
+h1{font-size:26px;margin:12px 0 4px}
+.meta{color:#94a3b8;font-size:13px}
+.desc{color:#cbd5e1;margin:14px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#3b82f6;color:white;text-decoration:none;font-weight:650;padding:12px 16px;border-radius:12px;margin:6px 8px 6px 0}
+.btn.ghost{background:#171e2a;border:1px solid #243041;color:#eef3fb}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#93c5fd;word-break:break-all}
+a{color:#93c5fd}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="./">← Plug Icon Library</a></p>
+  <div id="root" class="card">Loading theme pack…</div>
+</div>
+<script>
+const params = new URLSearchParams(location.search);
+const id = params.get('id') || 'frutiger-aero';
+const root = document.getElementById('root');
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+fetch('packs.json?t=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(list => {
+  const p = list.find(x => x.id === id) || list[0];
+  if (!p) { root.textContent = 'Theme pack not found.'; return; }
+  const abs = new URL(p.file, location.href).href;
+  const qr = new URL(p.preview || '', location.href).href;
+  const install = 'plug://install?url=' + encodeURIComponent(abs);
+  document.title = p.name + ' — Plug Theme Pack';
+  root.innerHTML = `
+    <img src="${esc(qr)}" alt="">
+    <h1>${esc(p.name)}</h1>
+    <div class="meta">by ${esc(p.author || 'community')} · ${esc(p.updatedAt || '')}</div>
+    <p class="desc">${esc(p.description || '')}</p>
+    <a class="btn" href="${esc(p.file)}" download>Download .plugtheme</a>
+    <a class="btn" href="${esc(install)}">Open in Plug</a>
+    <p><code>${esc(install)}</code></p>
+    <p class="meta">Or download the pack and share/open it into Plug from Files.</p>`;
+}).catch(e => { root.textContent = 'Could not load theme packs: ' + e.message; });
+</script>
+</body>
+</html>
